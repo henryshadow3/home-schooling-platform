@@ -130,6 +130,136 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Video Section */}
+      <Card className="overflow-hidden border-0 shadow-xl bg-gradient-to-br from-white via-purple-50/30 to-pink-50/30">
+        <CardContent className="p-0">
+          <div className="grid lg:grid-cols-5 gap-0">
+            {/* Main Video Player */}
+            <div className="lg:col-span-3 relative">
+              <div className="aspect-video bg-gradient-to-br from-purple-900 via-pink-800 to-orange-700 relative overflow-hidden group cursor-pointer">
+                {/* Video Thumbnail/Placeholder */}
+                <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiLz48L3N2Zz4=')] opacity-30" />
+                
+                {/* Animated Background Elements */}
+                <div className="absolute top-10 left-10 w-20 h-20 bg-yellow-400/20 rounded-full blur-xl animate-pulse" />
+                <div className="absolute bottom-10 right-10 w-32 h-32 bg-pink-400/20 rounded-full blur-xl animate-pulse delay-700" />
+                <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-cyan-400/20 rounded-full blur-xl animate-pulse delay-300" />
+                
+                {/* Content Overlay */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center p-6">
+                  {/* Play Button */}
+                  <div className="relative mb-4">
+                    <div className="absolute inset-0 bg-white/20 rounded-full blur-xl scale-150 group-hover:scale-175 transition-transform" />
+                    <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-full bg-white/90 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all duration-300 relative">
+                      <div className="w-0 h-0 border-t-[12px] border-t-transparent border-l-[20px] border-l-purple-600 border-b-[12px] border-b-transparent ml-2" />
+                    </div>
+                  </div>
+                  
+                  {/* Video Title */}
+                  <h3 className="text-xl lg:text-2xl font-bold mb-2 drop-shadow-lg">
+                    Bienvenidos a Brilliant Home Schooling
+                  </h3>
+                  <p className="text-white/80 text-sm lg:text-base max-w-md drop-shadow">
+                    Conoce nuestra plataforma y todo lo que tenemos preparado para ti y tu familia
+                  </p>
+                  
+                  {/* Duration Badge */}
+                  <div className="mt-4 px-3 py-1 bg-black/30 rounded-full text-sm backdrop-blur-sm">
+                    5:32 min
+                  </div>
+                </div>
+                
+                {/* Now Playing Indicator */}
+                <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full text-white text-xs font-semibold shadow-lg">
+                  <span className="flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-white opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                  </span>
+                  Video de Bienvenida
+                </div>
+              </div>
+            </div>
+            
+            {/* Video Playlist */}
+            <div className="lg:col-span-2 bg-gradient-to-b from-gray-50 to-white p-4 lg:p-5">
+              <div className="flex items-center justify-between mb-4">
+                <h4 className="font-bold text-gray-800 flex items-center gap-2">
+                  <Video className="w-4 h-4 text-purple-500" />
+                  Videos Importantes
+                </h4>
+                <Badge className="bg-gradient-to-r from-pink-500 to-purple-500 text-white border-0 text-xs">
+                  3 nuevos
+                </Badge>
+              </div>
+              
+              <div className="space-y-3 max-h-[240px] overflow-y-auto pr-1 custom-scrollbar">
+                {/* Video Item - Active */}
+                <div className="flex gap-3 p-2 bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl border-2 border-purple-300 cursor-pointer">
+                  <div className="w-24 h-14 rounded-lg bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center shrink-0 relative overflow-hidden">
+                    <div className="w-6 h-6 rounded-full bg-white/90 flex items-center justify-center">
+                      <div className="w-0 h-0 border-t-[4px] border-t-transparent border-l-[6px] border-l-purple-600 border-b-[4px] border-b-transparent ml-0.5" />
+                    </div>
+                    <div className="absolute bottom-1 right-1 text-[10px] bg-black/60 px-1 rounded text-white">5:32</div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-sm text-purple-800 truncate">Bienvenida a la Plataforma</p>
+                    <p className="text-xs text-purple-600 truncate">Conoce todas las funciones</p>
+                    <div className="flex items-center gap-1 mt-1">
+                      <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                      <span className="text-[10px] text-green-600 font-medium">Reproduciendo</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Video Item */}
+                <div className="flex gap-3 p-2 hover:bg-gray-100 rounded-xl cursor-pointer transition-colors group">
+                  <div className="w-24 h-14 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shrink-0 relative overflow-hidden group-hover:scale-105 transition-transform">
+                    <div className="w-5 h-5 rounded-full bg-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-0 h-0 border-t-[3px] border-t-transparent border-l-[5px] border-l-orange-600 border-b-[3px] border-b-transparent ml-0.5" />
+                    </div>
+                    <div className="absolute bottom-1 right-1 text-[10px] bg-black/60 px-1 rounded text-white">3:45</div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm truncate">Como subir evidencia correctamente</p>
+                    <p className="text-xs text-muted-foreground truncate">Tutorial paso a paso</p>
+                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 mt-1 border-orange-300 text-orange-600">Nuevo</Badge>
+                  </div>
+                </div>
+                
+                {/* Video Item */}
+                <div className="flex gap-3 p-2 hover:bg-gray-100 rounded-xl cursor-pointer transition-colors group">
+                  <div className="w-24 h-14 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center shrink-0 relative overflow-hidden group-hover:scale-105 transition-transform">
+                    <div className="w-5 h-5 rounded-full bg-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-0 h-0 border-t-[3px] border-t-transparent border-l-[5px] border-l-blue-600 border-b-[3px] border-b-transparent ml-0.5" />
+                    </div>
+                    <div className="absolute bottom-1 right-1 text-[10px] bg-black/60 px-1 rounded text-white">4:20</div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm truncate">Novedades Abril 2026</p>
+                    <p className="text-xs text-muted-foreground truncate">Nuevas funciones y mejoras</p>
+                    <Badge variant="outline" className="text-[10px] px-1.5 py-0 mt-1 border-blue-300 text-blue-600">Nuevo</Badge>
+                  </div>
+                </div>
+                
+                {/* Video Item */}
+                <div className="flex gap-3 p-2 hover:bg-gray-100 rounded-xl cursor-pointer transition-colors group">
+                  <div className="w-24 h-14 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center shrink-0 relative overflow-hidden group-hover:scale-105 transition-transform">
+                    <div className="w-5 h-5 rounded-full bg-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-0 h-0 border-t-[3px] border-t-transparent border-l-[5px] border-l-green-600 border-b-[3px] border-b-transparent ml-0.5" />
+                    </div>
+                    <div className="absolute bottom-1 right-1 text-[10px] bg-black/60 px-1 rounded text-white">6:15</div>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm truncate">Preparacion para examenes</p>
+                    <p className="text-xs text-muted-foreground truncate">Consejos para padres</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Alert Banner */}
       <Card className="border-orange-200 bg-orange-50">
         <CardContent className="p-4 flex items-center gap-4">
