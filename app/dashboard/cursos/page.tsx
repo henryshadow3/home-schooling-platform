@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -21,6 +22,11 @@ import {
   Video,
   Download,
   Sparkles,
+  Upload,
+  Inbox,
+  AlertCircle,
+  Calendar,
+  ListChecks,
 } from "lucide-react"
 
 const grades = [
@@ -149,6 +155,27 @@ const resources = [
   { name: "Ejercicios adicionales", type: "PDF", size: "1.8 MB" },
   { name: "Material imprimible", type: "PDF", size: "3.2 MB" },
   { name: "Video complementario", type: "MP4", size: "45 MB" },
+]
+
+const subjectDeliverables = [
+  {
+    id: 1,
+    title: "Ejercicios de fracciones - Unidad 4",
+    source: "Mentoria del 12 Abr",
+    dueDate: "20 Abr 2026",
+    status: "pending" as const,
+    urgent: true,
+    requirements: ["Fotos claras de paginas 45-48", "Que se vea el nombre de Sofia"],
+  },
+  {
+    id: 2,
+    title: "Tablas de multiplicar del 6 al 9",
+    source: "Leccion 2: Multiplicacion",
+    dueDate: "8 Abr 2026",
+    status: "approved" as const,
+    urgent: false,
+    requirements: ["Recitar o escribir tablas del 6 al 9"],
+  },
 ]
 
 export default function CursosPage() {
@@ -360,10 +387,18 @@ export default function CursosPage() {
               </Card>
 
               <Tabs defaultValue="lessons" className="w-full">
-                <TabsList className="w-full grid grid-cols-3">
+                <TabsList className="w-full grid grid-cols-2 sm:grid-cols-4 h-auto">
                   <TabsTrigger value="lessons">Lecciones</TabsTrigger>
                   <TabsTrigger value="resources">Recursos</TabsTrigger>
                   <TabsTrigger value="progress">Progreso</TabsTrigger>
+                  <TabsTrigger
+                    value="entregas"
+                    className="gap-1.5 data-[state=active]:bg-gradient-to-r data-[state=active]:from-pink-500 data-[state=active]:to-purple-600 data-[state=active]:text-white font-semibold"
+                  >
+                    <Inbox className="w-4 h-4" />
+                    Entregas
+                    <Badge className="bg-orange-500 hover:bg-orange-500 text-white text-[10px] px-1.5">1</Badge>
+                  </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="lessons" className="space-y-3 mt-4">
@@ -514,6 +549,104 @@ export default function CursosPage() {
                       </div>
                     </CardContent>
                   </Card>
+                </TabsContent>
+
+                <TabsContent value="entregas" className="mt-4 space-y-4">
+                  {/* Highlighted intro */}
+                  <Card className="border-0 overflow-hidden bg-gradient-to-br from-fuchsia-600 via-purple-600 to-indigo-600 text-white">
+                    <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                          <Inbox className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-lg">Entregas de esta materia</h3>
+                          <p className="text-white/85 text-sm max-w-md">
+                            Aqui esta lo que Sofia debe entregar de Matematicas. Sube su evidencia para validar
+                            el avance. La mayoria se asigna en las mentorias.
+                          </p>
+                        </div>
+                      </div>
+                      <Link href="/dashboard/entregas">
+                        <Button className="bg-white text-purple-600 hover:bg-white/90 font-semibold shrink-0">
+                          Ver todas las entregas
+                          <ChevronRight className="w-4 h-4 ml-1" />
+                        </Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+
+                  {subjectDeliverables.map((d) => (
+                    <Card
+                      key={d.id}
+                      className={d.status === "pending" && d.urgent ? "border-orange-300" : ""}
+                    >
+                      <CardContent className="p-5">
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                          <div className="flex items-start gap-4 flex-1 min-w-0">
+                            <div
+                              className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
+                                d.status === "approved"
+                                  ? "bg-green-100"
+                                  : "bg-gradient-to-br from-orange-400 to-pink-400"
+                              }`}
+                            >
+                              {d.status === "approved" ? (
+                                <CheckCircle2 className="w-6 h-6 text-green-600" />
+                              ) : (
+                                <Upload className="w-6 h-6 text-white" />
+                              )}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2 mb-1">
+                                <Badge
+                                  className={
+                                    d.status === "approved"
+                                      ? "bg-green-500 hover:bg-green-500 text-white"
+                                      : "bg-orange-500 hover:bg-orange-500 text-white"
+                                  }
+                                >
+                                  {d.status === "approved" ? "Aprobada" : "Por entregar"}
+                                </Badge>
+                                {d.status === "pending" && d.urgent && (
+                                  <Badge className="bg-orange-500 hover:bg-orange-500 text-white gap-1">
+                                    <AlertCircle className="w-3 h-3" />
+                                    Urgente
+                                  </Badge>
+                                )}
+                              </div>
+                              <h4 className="font-semibold">{d.title}</h4>
+                              <p className="text-xs text-muted-foreground mt-0.5">{d.source}</p>
+                              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                                {d.requirements.map((req, i) => (
+                                  <span key={i} className="flex items-center gap-1.5 text-xs text-foreground/70">
+                                    <ListChecks className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                                    {req}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-row lg:flex-col items-center lg:items-end gap-3 shrink-0">
+                            <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                              <Calendar className="w-4 h-4" />
+                              {d.dueDate}
+                            </div>
+                            {d.status === "pending" ? (
+                              <Link href="/dashboard/entregas">
+                                <Button className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white">
+                                  <Upload className="w-4 h-4 mr-1" />
+                                  Subir entrega
+                                </Button>
+                              </Link>
+                            ) : (
+                              <Button variant="outline">Ver entrega</Button>
+                            )}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
                 </TabsContent>
               </Tabs>
             </div>

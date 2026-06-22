@@ -18,7 +18,7 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import {
   Home,
-  Upload,
+  Inbox,
   GraduationCap,
   MessageSquare,
   Video,
@@ -35,11 +35,11 @@ import {
 
 const navigation = [
   { name: "Inicio", href: "/dashboard", icon: Home },
-  { name: "Subir Evidencia", href: "/dashboard/evidencia", icon: Upload },
+  { name: "Cursos", href: "/dashboard/cursos", icon: BookOpen },
+  { name: "Entregas", href: "/dashboard/entregas", icon: Inbox },
+  { name: "Mentorias", href: "/dashboard/mentorias", icon: Video },
   { name: "Calificaciones", href: "/dashboard/calificaciones", icon: GraduationCap },
   { name: "Comentarios", href: "/dashboard/comentarios", icon: MessageSquare },
-  { name: "Mentorias", href: "/dashboard/mentorias", icon: Video },
-  { name: "Cursos", href: "/dashboard/cursos", icon: BookOpen },
   { name: "Paquetes", href: "/dashboard/paquetes", icon: Package },
 ]
 
@@ -128,9 +128,9 @@ function Sidebar({ className }: { className?: string }) {
               >
                 <item.icon className={cn("w-5 h-5", isActive ? "text-purple-600" : "text-muted-foreground")} />
                 {item.name}
-                {item.name === "Subir Evidencia" && (
+                {item.name === "Entregas" && (
                   <Badge className="ml-auto bg-orange-500 hover:bg-orange-500 text-white text-xs">
-                    Pendiente
+                    2
                   </Badge>
                 )}
               </Button>

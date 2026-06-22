@@ -24,10 +24,10 @@ import {
 
 const quickActions = [
   {
-    title: "Subir Evidencia",
-    description: "Sube fotos del trabajo de tu hijo",
+    title: "Entregas",
+    description: "Sube el material y evidencia de tu hijo",
     icon: Upload,
-    href: "/dashboard/evidencia",
+    href: "/dashboard/entregas",
     color: "from-orange-400 to-pink-500",
     urgent: true
   },
@@ -110,10 +110,10 @@ export default function DashboardPage() {
               </p>
             </div>
             <div className="flex gap-3">
-              <Link href="/dashboard/evidencia">
+              <Link href="/dashboard/entregas">
                 <Button className="bg-white text-purple-600 hover:bg-white/90 font-semibold">
                   <Upload className="w-4 h-4 mr-2" />
-                  Subir Evidencia
+                  Ir a Entregas
                 </Button>
               </Link>
             </div>
@@ -272,7 +272,7 @@ export default function DashboardPage() {
               Tienes 1 evidencia pendiente de subir para este mes. Fecha limite: 20 de Abril.
             </p>
           </div>
-          <Link href="/dashboard/evidencia">
+          <Link href="/dashboard/entregas">
             <Button variant="outline" className="border-orange-300 text-orange-700 hover:bg-orange-100 shrink-0">
               Subir ahora
             </Button>
